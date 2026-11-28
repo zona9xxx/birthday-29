@@ -1,0 +1,60 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Хватай-машина</title>
+<link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<style>
+#mc{width:min(94vw,440px);margin:0 auto;padding:16px;border-radius:40px;background:linear-gradient(160deg,#dba7c8,#b9a0d6);box-shadow:inset 0 4px 0 #fff9,0 20px 40px #8a68a866,0 0 0 4px #fff7;transform-style:preserve-3d;transition:transform .15s}
+#gl{position:relative;height:460px;border-radius:26px;overflow:hidden;background:linear-gradient(#ffffffaa,#e9dcff88 60%,#e8d3e6aa);box-shadow:inset 0 0 30px #8a68a855,inset 0 8px 0 #fff8}
+#claw{position:absolute;left:200px;top:0;width:60px;margin-left:-30px;transition:left .05s linear;z-index:20}
+.auto #claw{transition:left 1s ease}#rope{width:5px;height:22px;margin:0 auto;background:#8a68a8;transition:height 1s ease}
+.hd{position:relative;width:60px;height:38px;margin-top:-2px}.hd::before{content:"";position:absolute;left:14px;top:0;width:32px;height:18px;border-radius:10px;background:#b590cc}
+.hd i{position:absolute;top:12px;width:12px;height:34px;border-radius:6px;background:#d198bd;transition:transform .3s;transform-origin:50% 0}.hd i:first-child{left:4px;transform:rotate(30deg)}.hd i:last-child{right:4px;transform:rotate(-30deg)}
+.cl .hd i:first-child{transform:rotate(-8deg)}.cl .hd i:last-child{transform:rotate(8deg)}
+.p{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
+#chute{position:absolute;left:0;bottom:0;width:86px;height:60px;border-radius:0 24px 0 0;background:#d198bdcc;box-shadow:inset 0 4px 10px #8a68a888;display:grid;place-items:center;font-size:14px;color:#fff;z-index:10}
+#ctl{display:flex;gap:12px;justify-content:center;margin-top:18px}.big{font-size:22px;padding:14px 30px}#msg{height:26px;margin:10px 0 0}
+#stage{position:fixed;inset:0;background:#e3d6ece6;backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:60;padding:20px}#stage.on{display:flex}
+#obj{cursor:pointer;min-height:180px}.shake{animation:sh .3s}@keyframes sh{25%{transform:rotate(-10deg) scale(.95)}75%{transform:rotate(10deg) scale(1.08)}}
+.boom{animation:bm .5s ease-in forwards}@keyframes bm{to{transform:scale(2.2);opacity:0}}
+#wish{max-width:340px;display:none;animation:pu .6s cubic-bezier(.3,1.6,.5,1)}
+.p .jl{box-shadow:inset 0 -6px 10px hsl(var(--h) 80% 68%/.55),inset 0 5px 8px #fff}</style></head><body>
+<h1>Хватай-машина</h1><p class="hint">Веди клешню кнопками и хватай</p>
+<div id="mc" class="pop"><div id="gl"><div id="claw"><div id="rope"></div><div class="hd"><i></i><i></i></div></div><div id="chute">приз</div></div>
+<div id="ctl"><button class="btn" id="L">◀</button><button class="btn big" id="G">Хвать!</button><button class="btn" id="R">▶</button></div></div>
+<p id="msg"></p><p id="cnt" class="hint"></p>
+<div id="stage"><div id="tap"></div><div id="obj"></div><div id="wish" class="card"><div id="wt"></div><br><button class="btn" id="ok">Забрать</button></div></div>
+<script src="common.js"></script><script>
+const {Engine,Bodies,Body,Composite}=Matter,gl=$('gl'),claw=$('claw'),rope=$('rope'),sl=t=>new Promise(r=>setTimeout(r,t)),GW=gl.clientWidth,GH=gl.clientHeight,LEDGE=92;
+let x=GW/2,busy=0,won=0,cur,hits,dir=0,held=null,bodies=[],q=[];
+const eng=Engine.create();eng.gravity.y=1.2;
+const LS=[{s:40,off:84,z:1},{s:50,off:56,z:2},{s:60,off:28,z:3},{s:70,off:2,z:4}];const DF=['brightness(.9)','brightness(.95)','',''];
+LS.forEach((L,l)=>{const c=1<<l,fy=GH-L.off,o={isStatic:true,collisionFilter:{category:c,mask:c}};Composite.add(eng.world,[Bodies.rectangle((LEDGE+GW)/2,fy+30,GW-LEDGE+60,60,o),Bodies.rectangle(LEDGE-6,fy-60,12,120,o),Bodies.rectangle(GW+20,GH/2,40,GH*3,o)])});
+const POOL=ALL.map((o,i)=>i),SPI=POOL.filter(i=>SP[ALL[i].c||ALL[i].n]!=null);
+const pickI=()=>Math.random()<.3?pick(SPI):pick(POOL);
+function spawn(){const l=Math.random()*4|0,L=LS[l],r=L.s*.4,b=Bodies.circle(LEDGE+24+Math.random()*(GW-LEDGE-60),-40,r,{restitution:.3,friction:.5,frictionAir:.01,angle:Math.random()*6,collisionFilter:{category:1<<l,mask:1<<l}});
+const o=ALL[pickI()],e=document.createElement('div');e.className='p';e.style.zIndex=L.z;e.style.filter=DF[l];e.append(jl(o,L.s*1.1));gl.append(e);Object.assign(b,{el:e,r,l,hs:L.s*.55,o});bodies.push(b);Composite.add(eng.world,b)}
+for(let k=0;k<64;k++)setTimeout(spawn,k*45);
+function fell(b){bodies=bodies.filter(z=>z!==b);Composite.remove(eng.world,b);b.el.remove();q.push(b);next()}
+let tm=0;(function loop(ts){Engine.update(eng,1000/60);
+if(held){Body.setPosition(held,{x:claw.offsetLeft+30,y:rope.offsetHeight+34+held.r*.6});Body.setVelocity(held,{x:0,y:0})}
+bodies.forEach(b=>{b.el.style.transform=`translate(${b.position.x-b.hs}px,${b.position.y-b.hs}px) rotate(${b.angle}rad)`;if(b.position.y>GH+80&&!b.gone){b.gone=1;fell(b)}});
+if(ts-tm>1500){tm=ts;if(bodies.length<40)for(let k=0;k<10;k++)setTimeout(spawn,k*100)}requestAnimationFrame(loop)})(0);
+const msg=t=>{$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',1800)},upd=()=>$('cnt').textContent=`Поймано: ${won}`;upd();
+const setX=v=>{x=Math.max(34,Math.min(GW-34,v));claw.style.left=x+'px'};setX(GW/2);
+setInterval(()=>{if(dir&&!busy)setX(x+dir*4)},16);
+[['L',-1],['R',1]].forEach(([id,d])=>{const b=$(id);b.onpointerdown=()=>dir=d;b.onpointerleave=b.onpointerup=()=>dir=0});
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')dir=-1;if(e.key=='ArrowRight')dir=1;if(e.key==' '||e.key=='Enter'){e.preventDefault();grab()}});addEventListener('keyup',e=>{if(e.key.startsWith('Arrow'))dir=0});$('G').onclick=grab;
+function release(){const b=held;held=null;if(!b)return;b.collisionFilter.mask=1<<b.l;b.el.style.zIndex=LS[b.l].z;Body.setVelocity(b,{x:0,y:2})}
+async function grab(){if(busy)return;busy=1;dir=0;gl.classList.add('auto');rope.style.height=(GH-108)+'px';await sl(1050);claw.classList.add('cl');await sl(400);
+const cx=claw.offsetLeft+30,tip=rope.offsetHeight+34;
+let p=bodies.filter(b=>!b.gone&&Math.abs(b.position.x-cx)<b.r+12&&b.position.y-b.r<tip+26).sort((a,b)=>a.position.y-b.position.y)[0];if(p&&Math.random()<.2)p=null;
+bodies.forEach(b=>{if(Math.hypot(b.position.x-cx,b.position.y-tip)<80)Body.applyForce(b,b.position,{x:(Math.random()-.5)*.02,y:-.012})});
+if(p){held=p;p.collisionFilter.mask=0;p.el.style.zIndex=9}rope.style.height='22px';await sl(500);
+if(held&&Math.random()<.3){release();msg('Ой, выскользнуло!')}await sl(600);
+if(held){claw.style.left='44px';await sl(1050);claw.classList.remove('cl');held.gone=0;release();await sl(1100);claw.style.left=GW/2+'px';x=GW/2;await sl(1000)}else{claw.classList.remove('cl');if(!$('msg').textContent)msg('Ага, ещё раз давай. Не всё так просто')}
+gl.classList.remove('auto');busy=0}
+function next(){if($('stage').classList.contains('on')||!q.length)return;cur=q.shift();hits=0;$('stage').classList.add('on');$('wish').style.display='none';const o=$('obj');o.className='';o.innerHTML='';o.append(jl(cur.o,180));$('tap').textContent='Тапай 3 раза';o.onclick=hit}
+function hit(e){const o=$('obj');hits++;o.classList.remove('shake');void o.offsetWidth;o.classList.add('shake');burst(e.clientX,e.clientY,['img/s/star.png'],4);
+if(hits>=3){o.onclick=null;o.classList.add('boom');burst(innerWidth/2,innerHeight/2,FX,24);$('tap').textContent='';setTimeout(()=>{o.innerHTML='';$('wt').textContent=wishFor(cur.o);$('wish').style.display='block'},450)}else $('tap').textContent=hits==1?'Ой-ёй':'Ауч'}
+$('ok').onclick=()=>{$('stage').classList.remove('on');won++;upd();if(won>=5)done('pop');next()};
+tilt($('mc'),8);
+</script></body></html>

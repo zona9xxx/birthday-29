@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сокровища в геле</title>
+<link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<style>
+body{padding:0;overflow:hidden;background:#e9dcff}
+#view{position:fixed;inset:0;overflow:hidden;touch-action:none;background:radial-gradient(circle at 30% 20%,#f8f1f6,#e3d1ff 50%,#c9a9f0)}
+#world{position:absolute;left:0;top:0;width:2600px;height:1700px;will-change:transform;background:radial-gradient(circle at 20% 30%,#fff7,transparent 25%),radial-gradient(circle at 75% 70%,#e6d8ec88,transparent 30%),radial-gradient(circle at 50% 100%,#a77fe055,transparent 40%)}
+.o{position:absolute;border:0;background:none;padding:0;cursor:pointer;animation:dr 6s ease-in-out infinite alternate;animation-delay:var(--d)}
+.d0{filter:blur(1.6px);opacity:.75}.d2{filter:drop-shadow(0 14px 10px #5b2a8a55)}
+.o.got::after{content:"✓";position:absolute;right:-4px;top:-4px;width:24px;height:24px;border-radius:50%;background:#b590cc;color:#fff;display:grid;place-items:center;font-size:14px;z-index:2}
+@keyframes dr{from{transform:translate(-8px,-10px) rotate(-5deg)}to{transform:translate(10px,12px) rotate(6deg)}}
+#gel{position:absolute;left:0;top:0;pointer-events:none}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#5b2a8a66)}
+#hud{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;padding:10px 18px;font-size:16px;max-width:92vw}
+#m{position:fixed;inset:0;background:#e3d6ece6;backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:60;padding:20px;perspective:700px}#m.on{display:flex}
+#mi{transition:transform .1s;animation:up .7s cubic-bezier(.3,1.5,.5,1)}@keyframes up{from{transform:translateY(140px) scale(.3)}}#mt{max-width:340px}
+</style></head><body>
+<div id="view"><div id="world"><canvas id="gel" width="2600" height="1700"></canvas></div></div><div id="vig"></div>
+<div id="hud" class="card"><span id="cnt"></span><br><small>ЛКМ: стирать · ПКМ или WASD: двигаться · на телефоне 1 палец стирает, 2 двигают</small></div>
+<div id="m"><div id="mi"></div><div id="mt" class="card"></div><button class="btn" id="ok">Бип-буп</button></div>
+<script src="common.js"></script><script>
+const WW=2600,WH=1700,view=$('view'),world=$('world'),cv=$('gel'),c=cv.getContext('2d'),got=new Set(),T=12,ptrs=new Map();let px=-(WW-innerWidth)/2,py=-(WH-innerHeight)/2,moved=0,mode,cur;
+const go=()=>{px=Math.min(0,Math.max(innerWidth-WW,px));py=Math.min(0,Math.max(innerHeight-WH,py));world.style.transform=`translate(${px}px,${py}px)`};go();
+shuf(ALL.slice()).forEach((o,k)=>{const d=k%3,b=document.createElement('button');b.className='o d'+d;b.style.cssText=`left:${40+Math.random()*(WW-160)}px;top:${40+Math.random()*(WH-160)}px;--d:${-Math.random()*6}s`;b.append(jl(o,[56,74,96][d]));b.onclick=()=>tap(o,b);world.insertBefore(b,cv)});
+function fill(){c.globalCompositeOperation='source-over';const g=c.createLinearGradient(0,0,WW,WH);g.addColorStop(0,'rgba(210,176,200,.93)');g.addColorStop(.5,'rgba(181,144,204,.93)');g.addColorStop(1,'rgba(202,205,221,.93)');c.fillStyle=g;c.fillRect(0,0,WW,WH);
+for(let i=0;i<900;i++){c.fillStyle=`rgba(255,255,255,${Math.random()*.7})`;c.beginPath();c.arc(Math.random()*WW,Math.random()*WH,Math.random()*3+.5,0,7);c.fill()}
+for(let i=0;i<50;i++){c.fillStyle='rgba(255,255,255,.4)';c.beginPath();c.ellipse(Math.random()*WW,Math.random()*WH,40,16,Math.random()*3,0,7);c.fill()}}fill();
+view.onpointerdown=e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;mode=e.pointerType=='mouse'?(e.button==0?'e':'p'):(ptrs.size>1?'p':'e')};
+addEventListener('pointermove',e=>{const q=ptrs.get(e.pointerId);if(!q)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.hypot(dx,dy);
+if(e.pointerType!='mouse'&&ptrs.size>1){px+=dx/2;py+=dy/2;go()}else if(mode=='e'){c.globalCompositeOperation='destination-out';c.lineCap='round';c.lineWidth=90;c.beginPath();c.moveTo(q[0]-px,q[1]-py);c.lineTo(e.clientX-px,e.clientY-py);c.stroke()}else{px+=dx;py+=dy;go()}});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>ptrs.delete(e.pointerId)));view.oncontextmenu=e=>e.preventDefault();
+const K={};addEventListener('keydown',e=>K[e.key.toLowerCase()]=1);addEventListener('keyup',e=>K[e.key.toLowerCase()]=0);
+(function L(){const s=14;if(K.w||K.arrowup)py+=s;if(K.s||K.arrowdown)py-=s;if(K.a||K.arrowleft)px+=s;if(K.d||K.arrowright)px-=s;if(K.w||K.s||K.a||K.d||K.arrowup||K.arrowdown||K.arrowleft||K.arrowright)go();requestAnimationFrame(L)})();
+function clr(b){const w=Math.min(b.offsetWidth,WW-b.offsetLeft),h=Math.min(b.offsetHeight,WH-b.offsetTop);const d=c.getImageData(b.offsetLeft,b.offsetTop,w,h).data;let s=0,n=0;for(let i=3;i<d.length;i+=40){s+=d[i];n++}return 1-s/n/255}
+function tap(o,b){if(moved>10)return;if(clr(b)<.4){b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],200);return}
+cur=[o,b];$('mi').innerHTML='';$('mi').append(jl(o,190));o.w=o.w||wishFor(o);$('mt').textContent=o.w;$('m').classList.add('on')}
+$('m').onpointermove=e=>$('mi').style.transform=`rotateY(${(e.clientX/innerWidth-.5)*50}deg) rotateX(${-(e.clientY/innerHeight-.5)*40}deg)`;
+$('ok').onclick=()=>{got.add(cur[0]);cur[1].classList.add('got');$('m').classList.remove('on');upd();if(got.size>=T)done('gel')};
+const upd=()=>$('cnt').textContent=prog().gel?`Игра пройдена! Найдено: ${got.size}`:`Найдено: ${got.size} из ${T}`;upd();
+</script></body></html>

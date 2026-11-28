@@ -1,0 +1,35 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>С днём рождения!</title>
+<link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<style>
+#bg{position:fixed;inset:-5%;pointer-events:none;z-index:0}.cp{position:absolute;white-space:nowrap;animation:dr 14s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes dr{from{transform:translate(-14px,-8px) rotate(var(--r))}to{transform:translate(16px,12px) rotate(var(--r))}}
+#st{position:relative;z-index:1;max-width:520px;margin:0 auto;transform-style:preserve-3d;transition:transform .15s}
+.num{font-size:clamp(120px,32vw,230px);line-height:.9;margin:0;font-weight:700;background:linear-gradient(160deg,#fff 5%,#dba7c8 40%,#b590cc 75%,#e6d8ec);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 #8a68a855) drop-shadow(0 20px 20px #b590cc66);cursor:pointer;display:inline-block;transform:translateZ(70px)}
+.num:active{transform:translateZ(70px) scale(.93) rotate(-3deg)}
+.dl{display:flex;justify-content:center;gap:6px;transform:translateZ(50px);margin:4px 0 -6px}.dl img{width:120px}
+.menu{display:grid;gap:14px;max-width:420px;margin:26px auto 0;transform:translateZ(30px)}
+.menu a{position:relative;display:flex;align-items:center;gap:16px;text-align:left;padding:12px 20px;border-radius:30px;text-decoration:none;color:var(--ink);font-size:20px;background:var(--glass);box-shadow:0 10px 30px #8a68a833,inset 0 2px 0 #fff;transition:transform .2s}
+.menu a:hover{transform:translateZ(20px) scale(1.04) rotate(-1deg)}.menu small{display:block;opacity:.7;font-size:15px}
+.ck{position:absolute;right:18px;font-size:26px;font-style:normal}
+#pg{max-width:420px;margin:22px auto 0;font-size:17px;transform:translateZ(20px)}.bar{height:14px;border-radius:9px;background:#fff9;box-shadow:inset 0 2px 4px #8a68a844;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#dba7c8,#b590cc)}
+#fin{display:block;font-size:15px;opacity:.75;color:var(--ink);text-decoration:none}#fin.on{opacity:1;font-size:19px;font-weight:700;animation:pl 1.2s infinite alternate}@keyframes pl{to{transform:scale(1.06)}}
+</style></head><body>
+<div id="bg"></div>
+<div id="st"><p class="hint" style="margin:0">29 ноября · для Даши</p>
+<h2 class="num pop" id="num">Даша</h2>
+
+<h1>С днём рождения!</h1><p class="hint">Тут спрятано много всего 😉<br>Пройди все игры и прочти все пожелания</p>
+<div class="menu">
+<a class="pop" style="--i:1" data-k="pop" href="pop.html"><span class="jl" style="--s:58px;--h:330"><img src="img/e/e96.png" alt=""></span><span>Хватай-машина<small>лови игрушки, внутри пожелания</small></span><i class="ck"></i></a>
+<a class="pop" style="--i:2" data-k="cat" href="cat.html"><span class="jl" style="--s:58px;--h:280"><img src="img/e/e78.png" alt=""></span><span>Кот-поздравлятор<small>потыкай и погладь до поцелуя</small></span><i class="ck"></i></a>
+<a class="pop" style="--i:3" data-k="gel" href="gel.html"><span class="jl" style="--s:58px;--h:190"><img src="img/e/e6.png" alt=""></span><span>Сокровища в геле<small>стирай гель и доставай находки</small></span><i class="ck"></i></a></div>
+<div id="pg" class="card">Игры: <span id="g"></span><br>Прочитано пожеланий: <b id="wn"></b> из <span id="wt"></span><div class="bar"><i id="wb"></i></div><a id="fin"></a></div></div>
+<script src="common.js"></script><script>
+if(location.search=='?reset')try{sessionStorage.removeItem('dp');sessionStorage.removeItem('wr')}catch(e){}
+const C=['самой красивой подружке','той, кто многому меня научила','самой смешной','лучшему модератору','человеку, с которым легко','за твой смех','за то, что ты рядом','самой тёплой','умнице','за все наши игры','моему любимому напарнику по лобби','самой щедрой душе','самой классной подружке','за твою поддержку','за твои шутки','с тобой не страшно ни в R.E.P.O., ни в жизни','той, кто не даёт упасть, как в PEAK','самой доброй','за твои истории','за терпение ко мне','самой яркой','ты лучшая'];
+shuf(C.concat(C)).forEach((t,i)=>{const d=document.createElement('div');d.className='cp';d.textContent=t;d.style.cssText=`left:${Math.random()*85}%;top:${i/44*100}%;font-size:${14+Math.random()*18}px;opacity:${.13+Math.random()*.12};--r:${Math.random()*14-7}deg;--d:${-Math.random()*14}s`;$('bg').append(d)});
+tilt($('st'),12);const p=prog(),n=rd().length,t=WL.length;document.querySelectorAll('.menu a').forEach(a=>{if(p[a.dataset.k])a.querySelector('.ck').textContent='✅'});
+$('g').textContent=['pop','cat','gel'].map(k=>p[k]?'✅':'⬜').join(' ');$('wn').textContent=n;$('wt').textContent=t;$('wb').style.width=n/t*100+'%';
+const ok=p.pop&&p.cat&&p.gel&&n>=t;$('fin').className=ok?'on':'';$('fin').textContent=ok?'🎁 Открыть Финал':'🔒 Финал откроется, когда пройдёшь все три игры и прочтёшь все пожелания';if(ok)$('fin').href='finale.html';
+$('num').onclick=e=>burst(e.clientX,e.clientY,FX.concat(HT.map(h=>`img/s/${h}.png`)),14);
+</script></body></html>

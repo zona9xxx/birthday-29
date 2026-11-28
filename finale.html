@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Даша</title>
+<link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<style>
+body{background:radial-gradient(circle at 50% 40%,#3a1f5e,#0b0818 70%);color:#f1e6f2;min-height:100vh;display:grid;place-items:center;padding:20px 20px 40vh;overflow:hidden}
+#dk{position:fixed;inset:0;background:#0b0818;animation:fo 3s ease forwards;pointer-events:none;z-index:5}@keyframes fo{to{opacity:0}}
+.st{position:fixed;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#ffd6ec,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent),radial-gradient(2px 2px at 85% 65%,#e3d1ff,transparent),radial-gradient(1.5px 1.5px at 10% 70%,#fff,transparent);animation:tw 4s infinite alternate}@keyframes tw{to{opacity:.4}}
+.t{opacity:0;animation:in 2s ease forwards;animation-delay:var(--d)}@keyframes in{from{transform:translateY(20px)}to{opacity:1}}
+#c{position:relative;max-width:520px;z-index:2}h2{font-size:clamp(26px,6vw,40px);margin:8px 0;text-shadow:0 0 24px #d198bd}.big{font-size:clamp(32px,8vw,54px);line-height:1.2;text-shadow:0 0 30px #b590cc,0 0 60px #b590cc88}
+.fl{display:flex;gap:14px;justify-content:center;margin:22px 0}.fl .jl{animation:f 3s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes f{to{transform:translateY(-12px) rotate(6deg)}}
+a{color:#e6d8ec;text-decoration:none;font-size:16px;opacity:.7}nav,#wc{display:none}@keyframes pl2{to{transform:translateX(-50%) scale(1.05)}}
+.arm{position:fixed;height:24px;width:0;border-radius:12px;background:linear-gradient(#ffd0e4,#ff93bf);transform-origin:0 50%;transition:width .22s ease-out;z-index:10;pointer-events:none;visibility:hidden}.arm.on{visibility:visible}
+.paw{position:absolute;right:-12px;top:-8px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffc2dc 60%,#ff93bf)}
+.paw i{position:absolute;right:-9px;width:14px;height:8px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+#cntp{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;padding:6px 16px;border-radius:20px;background:#ffffff22;color:#ffd0e4;font-size:16px;opacity:0;transition:opacity 1s;white-space:nowrap}
+#md{position:fixed;inset:0;z-index:100;background:rgba(11,8,24,.72);display:none;place-items:center;padding:20px}
+#mw{position:relative;background:#fff0f7;color:#8a68a8;border-radius:28px;padding:48px 28px 34px;max-width:min(92vw,520px);font-size:clamp(24px,6vw,38px);font-weight:700;line-height:1.2;box-shadow:0 20px 60px #000a,inset 0 3px 0 #fff;animation:pu .5s cubic-bezier(.3,1.6,.5,1)}
+#mx{position:absolute;top:10px;right:12px;width:42px;height:42px;border:0;border-radius:50%;background:#dba7c8;color:#fff;font:inherit;font-size:28px;line-height:1;cursor:pointer}
+#hc{position:fixed;left:50%;bottom:0;width:min(56vw,300px);z-index:8;opacity:0;transform-origin:50% 100%;pointer-events:none}#hc svg{width:100%;display:block}
+#hc.go{animation:jp 5s cubic-bezier(.4,0,.3,1) forwards}
+@keyframes jp{0%{opacity:1;transform:translate(-50%,60%) scale(.3)}30%{opacity:1;transform:translate(-50%,-140%) scale(.6) rotate(-10deg)}55%{opacity:1;transform:translate(-50%,-34%) scale(3.2) rotate(2deg)}70%{opacity:1;transform:translate(-50%,-34%) scale(3.4)}100%{opacity:1;transform:translate(-50%,6%) scale(1)}}
+#hc.go .armL{animation:al 5s forwards}#hc.go .armR{animation:ar 5s forwards}
+@keyframes al{0%,30%{transform:rotate(0)}55%,72%{transform:rotate(-40deg)}100%{transform:rotate(0)}}@keyframes ar{0%,30%{transform:rotate(0)}55%,72%{transform:rotate(40deg)}100%{transform:rotate(0)}}
+.ht{position:fixed;bottom:-12vh;z-index:9;pointer-events:auto;cursor:pointer;animation:rs var(--t) ease-in forwards}
+@keyframes rs{to{transform:translate(var(--sx),-125vh) rotate(var(--r))}}
+</style></head><body><div class="st"></div><div id="dk"></div>
+<div id="c"><h2 class="t" style="--d:3.4s">С днём рождения, Даша</h2><div class="fl t" style="--d:4.8s" id="fl"></div>
+<div class="big t" style="--d:7s">от маленькой девочки, которой ты дорога 💗</div><div class="big t" style="--d:9.5s;margin-top:14px;color:#dba7c8">бебебе</div><p class="t" style="--d:12s"><a href="index.html">вернуться к играм</a><br><br><span style="opacity:.8">Сердечки можно лопать: нажми на любое, и кот достанет его лапкой</span></p></div>
+<div id="hc"></div>
+<script src="common.js"></script><script>
+['🪙','🎂','💜','🍞','🎮'].forEach((k,i)=>{const e=jl(ALL.find(o=>o.c==k),64);e.style.setProperty('--d',i*.4+'s');$('fl').append(e)});
+$('hc').innerHTML=catSVG();
+function heart(){const e=document.createElement('img');e.className='ht';e.src=`img/s/${pick(HT)}.png`;const s=30+Math.random()*60;e.style.cssText=`left:${Math.random()*96}vw;width:${s}px;--t:${5+Math.random()*4}s;--sx:${Math.random()*160-80}px;--r:${Math.random()*80-40}deg`;e.onpointerdown=()=>popHeart(e);document.body.append(e);setTimeout(()=>e.remove(),9500)}
+const mk=()=>{const a=document.createElement('div');a.className='arm';a.innerHTML='<div class="paw"><i style="top:3px;transform:rotate(-20deg)"></i><i style="top:15px"></i><i style="top:27px;transform:rotate(20deg)"></i></div>';document.body.append(a);return a},AL=mk(),AR=mk();
+const cp=document.createElement('div');cp.id='cntp';cp.textContent='Лопнуто сердец: 0';document.body.append(cp);const md=document.createElement('div');md.id='md';md.innerHTML='<div id="mw"><button id="mx" aria-label="Закрыть">×</button>ХВАТИТ РАЗБИВАТЬ ЧУЖИЕ СЕРДЦА</div>';document.body.append(md);let cnt=0,shown=0;const closeM=()=>md.style.display='none';$('mx').onclick=closeM;addEventListener('keydown',e=>{if(e.key=='Escape')closeM()});
+{const p=prog();p.seen=1;try{sessionStorage.dp=JSON.stringify(p)}catch(e){}}
+function popHeart(h){if(h.dead)return;h.dead=1;h.style.animationPlayState='paused';const svg=$('hc').firstElementChild,sv=svg.getBoundingClientRect(),hr=h.getBoundingClientRect(),hx=hr.left+hr.width/2,hy=hr.top+hr.height/2,right=hx>sv.left+sv.width/2,A=right?AL:AR,ox=sv.left+sv.width*(right?.3:.7),oy=sv.top+sv.height*.72,dx=hx-ox,dy=hy-oy,d=Math.hypot(dx,dy);
+A.style.transition='none';A.style.width='0';A.style.left=ox+'px';A.style.top=oy-12+'px';A.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;A.classList.add('on');void A.offsetWidth;A.style.transition='';A.style.width=Math.max(0,d-16)+'px';
+svg.style.transition='transform .2s';svg.style.transform=`rotate(${right?-6:6}deg)`;
+setTimeout(()=>{h.style.transition='scale .25s,opacity .25s';h.style.scale='1.8';h.style.opacity='0';burst(hx,hy,HT.map(x=>`img/s/${x}.png`).concat(FX),9);A.style.width='0';svg.style.transform='';setTimeout(()=>{h.remove();A.classList.remove('on')},260);
+cnt++;cp.textContent='Лопнуто сердец: '+cnt;if(cnt>=100&&!shown){shown=1;md.style.display='grid'}},240)}
+setTimeout(()=>{$('hc').classList.add('go');setTimeout(()=>{cp.style.opacity=1;for(let i=0;i<60;i++)setTimeout(heart,i*60);setInterval(heart,200)},2600)},14500);
+</script></body></html>
